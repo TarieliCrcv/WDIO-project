@@ -17,15 +17,16 @@ describe("UC-2", () => {
         } else {
             await browser.execute(() => window.scrollTo(0, document.body.scrollHeight));
         };
+        expect(await footer.isDisplayed()).toBe(true);
     });
 
     it("Verify that the Twitter, Facebook, and LinkedIn links exist", async () => {
-        await inventoryPage.verifySocialsExist();
+        expect(await inventoryPage.verifySocialsExist()).toBe(true);
     });
     
     it("Verify that clicking a social link opens the correct URL in a new tab/window", async () => {
-        inventoryPage.verifySocialLinkOpensNewTab('twitter', 'x.com');
-        inventoryPage.verifySocialLinkOpensNewTab('facebook', 'facebook.com');
-        inventoryPage.verifySocialLinkOpensNewTab('linkedin','linkedin.com');
+        expect(await inventoryPage.verifySocialLinkOpensNewTab('twitter', 'x.com')).toBe(true);
+        expect(await inventoryPage.verifySocialLinkOpensNewTab('facebook', 'facebook.com')).toBe(true);
+        expect(await inventoryPage.verifySocialLinkOpensNewTab('linkedin','linkedin.com')).toBe(true);
     });
 });
